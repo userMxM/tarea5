@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea 5: JavaScript - ISW-512</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #2c3e50;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            font-size: 0.9em;
+        }
+        
+        nav a:hover {
+            background: #34495e;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            
+        }
+        
+        h3 {
+            color: #34495e;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .example {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .code {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        .output {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #4caf50;
+            min-height: 40px;
+        }
+        
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .dom-element {
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Tarea 5: Sintaxis de JavaScript</h1>
+            <p>ISW-512 Diseño de Aplicaciones Web</p>
+            <p>Profesor: Mit. Sergio González Salazar</p>
+            <p>Estudiante: Marlon Montero Gonzalez</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#control-flujo">Control de Flujo</a></li>
+                <li><a href="#bucles">Bucles</a></li>
+                <li><a href="#funciones">Funciones</a></li>
+                <li><a href="#operadores">Operadores</a></li>
+                <li><a href="#numeros-fechas">Números y Fechas</a></li>
+                <li><a href="#texto">Texto</a></li>
+                <li><a href="#colecciones">Colecciones</a></li>
+                <li><a href="#dom">DOM</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <!-- Control de Flujo -->
+            <section id="control-flujo">
+                <h2>1. Control de Flujo y Manejo de Errores</h2>
+                
+                <div class="example">
+                    <h3>if...else</h3>
+                    <div class="code">if (edad >= 18) {<br>&nbsp;&nbsp;console.log("Mayor de edad");<br>} else {<br>&nbsp;&nbsp;console.log("Menor de edad");<br>}</div>
+                    <input type="number" id="edadInput" placeholder="Ingrese edad" value="20">
+                    <button onclick="verificarEdad()">Verificar Edad</button>
+                    <div id="edadOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>switch</h3>
+                    <div class="code">switch (dia) {<br>&nbsp;&nbsp;case 1: return "Lunes";<br>&nbsp;&nbsp;case 2: return "Martes";<br>&nbsp;&nbsp;default: return "Otro día";<br>}</div>
+                    <select id="diaSelect">
+                        <option value="1">1 - Lunes</option>
+                        <option value="2">2 - Martes</option>
+                        <option value="3">3 - Miércoles</option>
+                        <option value="4">4 - Jueves</option>
+                        <option value="5">5 - Viernes</option>
+                    </select>
+                    <button onclick="mostrarDia()">Mostrar Día</button>
+                    <div id="diaOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>try/catch/throw</h3>
+                    <div class="code">try {<br>&nbsp;&nbsp;if (x < 0) throw "Número negativo";<br>} catch (error) {<br>&nbsp;&nbsp;console.error(error);<br>}</div>
+                    <input type="number" id="numeroInput" placeholder="Ingrese número">
+                    <button onclick="validarNumero()">Validar</button>
+                    <div id="errorOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Bucles -->
+            <section id="bucles">
+                <h2>2. Bucles e Iteración</h2>
+                
+                <div class="example">
+                    <h3>for</h3>
+                    <div class="code">for (let i = 1; i <= 5; i++) {<br>&nbsp;&nbsp;console.log("Iteración " + i);<br>}</div>
+                    <button onclick="ejemploFor()">Ejecutar For</button>
+                    <div id="forOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>while</h3>
+                    <div class="code">let i = 1;<br>while (i <= 5) {<br>&nbsp;&nbsp;console.log(i);<br>&nbsp;&nbsp;i++;<br>}</div>
+                    <button onclick="ejemploWhile()">Ejecutar While</button>
+                    <div id="whileOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>do...while</h3>
+                    <div class="code">let i = 1;<br>do {<br>&nbsp;&nbsp;console.log(i);<br>&nbsp;&nbsp;i++;<br>} while (i <= 5);</div>
+                    <button onclick="ejemploDoWhile()">Ejecutar Do-While</button>
+                    <div id="doWhileOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Funciones -->
+            <section id="funciones">
+                <h2>3. Funciones</h2>
+                
+                <div class="example">
+                    <h3>Definir y Llamar Funciones</h3>
+                    <div class="code">function saludar(nombre) {<br>&nbsp;&nbsp;return "Hola, " + nombre + "!";<br>}<br><br>const resultado = saludar("Juan");</div>
+                    <input type="text" id="nombreInput" placeholder="Ingrese su nombre" value="María">
+                    <button onclick="llamarFuncion()">Saludar</button>
+                    <div id="funcionOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Función Flecha</h3>
+                    <div class="code">const sumar = (a, b) => a + b;<br>const resultado = sumar(5, 3);</div>
+                    <input type="number" id="num1" placeholder="Número 1" value="10">
+                    <input type="number" id="num2" placeholder="Número 2" value="5">
+                    <button onclick="sumarNumeros()">Sumar</button>
+                    <div id="sumaOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Operadores -->
+            <section id="operadores">
+                <h2>4. Expresiones y Operadores</h2>
+                
+                <div class="example">
+                    <h3>Operadores Aritméticos</h3>
+                    <div class="code">let suma = 10 + 5;  // 15<br>let resta = 10 - 5;  // 5<br>let mult = 10 * 5;  // 50<br>let div = 10 / 5;   // 2<br>let mod = 10 % 3;   // 1</div>
+                    <button onclick="operadoresAritmeticos()">Mostrar Operaciones</button>
+                    <div id="aritmeticaOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Operadores de Comparación</h3>
+                    <div class="code">5 == "5"   // true (igualdad débil)<br>5 === "5"  // false (igualdad estricta)<br>5 != "5"   // false<br>5 !== "5"  // true</div>
+                    <button onclick="operadoresComparacion()">Mostrar Comparaciones</button>
+                    <div id="comparacionOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Operadores Lógicos</h3>
+                    <div class="code">true && false  // false (AND)<br>true || false  // true (OR)<br>!true         // false (NOT)</div>
+                    <button onclick="operadoresLogicos()">Mostrar Lógica</button>
+                    <div id="logicaOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Números y Fechas -->
+            <section id="numeros-fechas">
+                <h2>5. Números y Fechas</h2>
+                
+                <div class="example">
+                    <h3>Objeto Number</h3>
+                    <div class="code">Number.parseInt("123");    // 123<br>Number.parseFloat("3.14"); // 3.14<br>Number.isNaN(NaN);         // true</div>
+                    <button onclick="ejemploNumber()">Ejemplos Number</button>
+                    <div id="numberOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Objeto Math</h3>
+                    <div class="code">Math.PI;              // 3.14159...<br>Math.round(4.7);      // 5<br>Math.random();        // número aleatorio<br>Math.max(1,2,3);      // 3</div>
+                    <button onclick="ejemploMath()">Ejemplos Math</button>
+                    <div id="mathOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Objeto Date</h3>
+                    <div class="code">const hoy = new Date();<br>hoy.getFullYear();  // Año actual<br>hoy.getMonth();     // Mes (0-11)<br>hoy.getDate();      // Día del mes</div>
+                    <button onclick="ejemploDate()">Mostrar Fecha Actual</button>
+                    <div id="dateOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Texto -->
+            <section id="texto">
+                <h2>6. Formateo de Texto</h2>
+                
+                <div class="example">
+                    <h3>Cadenas Literales (Template Literals)</h3>
+                    <div class="code">const nombre = "Marlon";<br>const edad = 25;<br>const mensaje = `Hola ${nombre}, tienes ${edad} años`;</div>
+                    <input type="text" id="nombreTexto" placeholder="Nombre" value="Marlon">
+                    <input type="number" id="edadTexto" placeholder="Edad" value="20">
+                    <button onclick="templateLiteral()">Crear Mensaje</button>
+                    <div id="templateOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Objeto String</h3>
+                    <div class="code">let texto = "JavaScript";<br>texto.length;           // 10<br>texto.toUpperCase();    // "JAVASCRIPT"<br>texto.substring(0,4);   // "Java"</div>
+                    <input type="text" id="textoInput" placeholder="Ingrese texto" value="Hola Mundo">
+                    <button onclick="ejemploString()">Manipular Texto</button>
+                    <div id="stringOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- Colecciones -->
+            <section id="colecciones">
+                <h2>7. Colecciones Indexadas</h2>
+                
+                <div class="example">
+                    <h3>Arreglos (Arrays)</h3>
+                    <div class="code">const frutas = ["manzana", "banana", "naranja"];<br>frutas.push("uva");      // Agregar<br>frutas.pop();            // Eliminar último<br>frutas.length;           // Tamaño</div>
+                    <button onclick="ejemploArray()">Manipular Array</button>
+                    <div id="arrayOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Métodos de Array</h3>
+                    <div class="code">const numeros = [1,2,3,4,5];<br>numeros.map(x => x * 2);     // [2,4,6,8,10]<br>numeros.filter(x => x > 2);  // [3,4,5]<br>numeros.reduce((a,b) => a+b); // 15</div>
+                    <button onclick="metodosArray()">Métodos Array</button>
+                    <div id="metodosOutput" class="output"></div>
+                </div>
+            </section>
+            
+            <!-- DOM -->
+            <section id="dom">
+                <h2>8. Manipulación del DOM</h2>
+                
+                <div class="example">
+                    <h3>Encontrar Elementos por ID</h3>
+                    <div class="code">document.getElementById("miElemento");</div>
+                    <div id="elemento1" class="dom-element">Elemento con ID: elemento1</div>
+                    <button onclick="encontrarPorId()">Encontrar por ID</button>
+                    <div id="domIdOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Encontrar por Nombre de Etiqueta</h3>
+                    <div class="code">document.getElementsByTagName("p");</div>
+                    <button onclick="encontrarPorTag()">Contar párrafos (p)</button>
+                    <div id="domTagOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Encontrar por Clase</h3>
+                    <div class="code">document.getElementsByClassName("miClase");</div>
+                    <div class="ejemplo-clase">Elemento 1 con clase</div>
+                    <div class="ejemplo-clase">Elemento 2 con clase</div>
+                    <button onclick="encontrarPorClase()">Encontrar por Clase</button>
+                    <div id="domClassOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Selectores CSS (querySelector)</h3>
+                    <div class="code">document.querySelector(".clase");<br>document.querySelectorAll("div.clase");</div>
+                    <button onclick="querySelector()">Usar Selector CSS</button>
+                    <div id="domQueryOutput" class="output"></div>
+                </div>
+                
+                <div class="example">
+                    <h3>Modificar Contenido</h3>
+                    <div class="code">elemento.innerHTML = "Nuevo contenido";<br>elemento.style.color = "blue";</div>
+                    <div id="elementoModificar" class="dom-element">Haz clic en el botón para cambiarme</div>
+                    <button onclick="modificarElemento()">Modificar Elemento</button>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 - Tarea 5: JavaScript</p>
+            <p>Ingeniería del Software - Universidad Técnica Nacional</p>
+        </footer>
+    </div>
+
+    <script>
+        // CONTROL DE FLUJO
+        function verificarEdad() {
+            const edad = parseInt(document.getElementById('edadInput').value);
+            const output = document.getElementById('edadOutput');
+            
+            if (edad >= 18) {
+                output.innerHTML = `✅ Edad: ${edad} - Mayor de edad`;
+                output.style.background = '#e8f5e9';
+            } else {
+                output.innerHTML = `❌ Edad: ${edad} - Menor de edad`;
+                output.style.background = '#ffebee';
+            }
+        }
+
+        function mostrarDia() {
+            const dia = parseInt(document.getElementById('diaSelect').value);
+            let nombreDia;
+            
+            switch(dia) {
+                case 1:
+                    nombreDia = "Lunes";
+                    break;
+                case 2:
+                    nombreDia = "Martes";
+                    break;
+                case 3:
+                    nombreDia = "Miércoles";
+                    break;
+                case 4:
+                    nombreDia = "Jueves";
+                    break;
+                case 5:
+                    nombreDia = "Viernes";
+                    break;
+                default:
+                    nombreDia = "Día no especificado";
+            }
+            
+            document.getElementById('diaOutput').innerHTML = `📅 Día ${dia}: ${nombreDia}`;
+        }
+
+        function validarNumero() {
+            const input = document.getElementById('numeroInput').value;
+            const output = document.getElementById('errorOutput');
+            
+            try {
+                if (input === '') {
+                    throw new Error("Debe ingresar un número");
+                }
+                
+                const numero = parseFloat(input);
+                
+                if (isNaN(numero)) {
+                    throw new Error("El valor ingresado no es un número válido");
+                }
+                
+                if (numero < 0) {
+                    throw new Error("El número no puede ser negativo");
+                }
+                
+                output.innerHTML = `✅ Número válido: ${numero}`;
+                output.style.background = '#e8f5e9';
+            } catch (error) {
+                output.innerHTML = `❌ Error: ${error.message}`;
+                output.style.background = '#ffebee';
+            }
+        }
+
+        // BUCLES
+        function ejemploFor() {
+            let resultado = '';
+            for (let i = 1; i <= 5; i++) {
+                resultado += `🔄 Iteración ${i}<br>`;
+            }
+            document.getElementById('forOutput').innerHTML = resultado;
+        }
+
+        function ejemploWhile() {
+            let resultado = '';
+            let i = 1;
+            while (i <= 5) {
+                resultado += `🔁 Contador: ${i}<br>`;
+                i++;
+            }
+            document.getElementById('whileOutput').innerHTML = resultado;
+        }
+
+        function ejemploDoWhile() {
+            let resultado = '';
+            let i = 1;
+            do {
+                resultado += `🔂 Valor: ${i}<br>`;
+                i++;
+            } while (i <= 5);
+            document.getElementById('doWhileOutput').innerHTML = resultado;
+        }
+
+        // FUNCIONES
+        function saludar(nombre) {
+            return `¡Hola, ${nombre}! 👋`;
+        }
+
+        function llamarFuncion() {
+            const nombre = document.getElementById('nombreInput').value;
+            const resultado = saludar(nombre);
+            document.getElementById('funcionOutput').innerHTML = resultado;
+        }
+
+        function sumarNumeros() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const sumar = (a, b) => a + b;
+            const resultado = sumar(num1, num2);
+            document.getElementById('sumaOutput').innerHTML = 
+                `➕ ${num1} + ${num2} = ${resultado}`;
+        }
+
+        // OPERADORES
+        function operadoresAritmeticos() {
+            const a = 10, b = 3;
+            const resultado = `
+                ➕ Suma: ${a} + ${b} = ${a + b}<br>
+                ➖ Resta: ${a} - ${b} = ${a - b}<br>
+                ✖️ Multiplicación: ${a} × ${b} = ${a * b}<br>
+                ➗ División: ${a} ÷ ${b} = ${(a / b).toFixed(2)}<br>
+                📊 Módulo: ${a} % ${b} = ${a % b}
+            `;
+            document.getElementById('aritmeticaOutput').innerHTML = resultado;
+        }
+
+        function operadoresComparacion() {
+            const resultado = `
+                5 == "5" → ${5 == "5"} (igualdad débil)<br>
+                5 === "5" → ${5 === "5"} (igualdad estricta)<br>
+                5 != "5" → ${5 != "5"}<br>
+                5 !== "5" → ${5 !== "5"}<br>
+                10 > 5 → ${10 > 5}<br>
+                10 < 5 → ${10 < 5}
+            `;
+            document.getElementById('comparacionOutput').innerHTML = resultado;
+        }
+
+        function operadoresLogicos() {
+            const resultado = `
+                true && false → ${true && false} (AND)<br>
+                true || false → ${true || false} (OR)<br>
+                !true → ${!true} (NOT)<br>
+                (5 > 3) && (2 < 4) → ${(5 > 3) && (2 < 4)}
+            `;
+            document.getElementById('logicaOutput').innerHTML = resultado;
+        }
+
+        // NÚMEROS Y FECHAS
+        function ejemploNumber() {
+            const resultado = `
+                Number.parseInt("123") → ${Number.parseInt("123")}<br>
+                Number.parseFloat("3.14159") → ${Number.parseFloat("3.14159")}<br>
+                Number.isNaN(NaN) → ${Number.isNaN(NaN)}<br>
+                Number.isInteger(10.5) → ${Number.isInteger(10.5)}<br>
+                (10.567).toFixed(2) → ${(10.567).toFixed(2)}
+            `;
+            document.getElementById('numberOutput').innerHTML = resultado;
+        }
+
+        function ejemploMath() {
+            const resultado = `
+                Math.PI → ${Math.PI.toFixed(5)}<br>
+                Math.round(4.7) → ${Math.round(4.7)}<br>
+                Math.ceil(4.1) → ${Math.ceil(4.1)}<br>
+                Math.floor(4.9) → ${Math.floor(4.9)}<br>
+                Math.random() → ${Math.random().toFixed(4)}<br>
+                Math.max(1,5,3,9,2) → ${Math.max(1,5,3,9,2)}<br>
+                Math.pow(2,3) → ${Math.pow(2,3)}
+            `;
+            document.getElementById('mathOutput').innerHTML = resultado;
+        }
+
+        function ejemploDate() {
+            const hoy = new Date();
+            const dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+            const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                          'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+            
+            const resultado = `
+                📅 Fecha completa: ${hoy.toLocaleDateString()}<br>
+                🕐 Hora: ${hoy.toLocaleTimeString()}<br>
+                📆 Día de la semana: ${dias[hoy.getDay()]}<br>
+                📌 Mes: ${meses[hoy.getMonth()]}<br>
+                🗓️ Año: ${hoy.getFullYear()}<br>
+                ⏰ Timestamp: ${hoy.getTime()}
+            `;
+            document.getElementById('dateOutput').innerHTML = resultado;
+        }
+
+        // TEXTO
+        function templateLiteral() {
+            const nombre = document.getElementById('nombreTexto').value;
+            const edad = document.getElementById('edadTexto').value;
+            const mensaje = `Hola ${nombre}, tienes ${edad} años y tu nombre tiene ${nombre.length} caracteres.`;
+            document.getElementById('templateOutput').innerHTML = `📝 ${mensaje}`;
+        }
+
+        function ejemploString() {
+            const texto = document.getElementById('textoInput').value;
+            const resultado = `
+                📏 Longitud: ${texto.length}<br>
+                🔤 Mayúsculas: ${texto.toUpperCase()}<br>
+                🔡 Minúsculas: ${texto.toLowerCase()}<br>
+                ✂️ Substring (0,5): ${texto.substring(0,5)}<br>
+                🔍 Incluye "Mundo": ${texto.includes("Mundo")}<br>
+                🔄 Reemplazar: ${texto.replace("Mundo", "JavaScript")}
+            `;
+            document.getElementById('stringOutput').innerHTML = resultado;
+        }
+
+        // COLECCIONES
+        function ejemploArray() {
+            const frutas = ["🍎 Manzana", "🍌 Banana", "🍊 Naranja"];
+            let resultado = `Array original: [${frutas.join(', ')}]<br>`;
+            
+            frutas.push("🍇 Uva");
+            resultado += `Después de push: [${frutas.join(', ')}]<br>`;
+            
+            frutas.pop();
+            resultado += `Después de pop: [${frutas.join(', ')}]<br>`;
+            resultado += `Longitud: ${frutas.length}`;
+            
+            document.getElementById('arrayOutput').innerHTML = resultado;
+        }
+
+        function metodosArray() {
+            const numeros = [1, 2, 3, 4, 5];
+            const resultado = `
+                Array original: [${numeros}]<br>
+                map (x * 2): [${numeros.map(x => x * 2)}]<br>
+                filter (x > 2): [${numeros.filter(x => x > 2)}]<br>
+                reduce (suma): ${numeros.reduce((a,b) => a + b)}<br>
+                find (x > 3): ${numeros.find(x => x > 3)}<br>
+                some (x > 4): ${numeros.some(x => x > 4)}
+            `;
+            document.getElementById('metodosOutput').innerHTML = resultado;
+        }
+
+        // DOM
+        function encontrarPorId() {
+            const elemento = document.getElementById('elemento1');
+            document.getElementById('domIdOutput').innerHTML = 
+                `✅ Elemento encontrado: "${elemento.textContent}"`;
+            elemento.style.background = '#fff3cd';
+            setTimeout(() => elemento.style.background = 'white', 1000);
+        }
+
+        function encontrarPorTag() {
+            const parrafos = document.getElementsByTagName('p');
+            document.getElementById('domTagOutput').innerHTML = 
+                `📄 Se encontraron ${parrafos.length} elementos &lt;p&gt; en la página`;
+        }
+
+        function encontrarPorClase() {
+            const elementos = document.getElementsByClassName('ejemplo-clase');
+            let texto = `✅ Elementos encontrados: ${elementos.length}<br>`;
+            for (let i = 0; i < elementos.length; i++) {
+                texto += `- ${elementos[i].textContent}<br>`;
+                elementos[i].style.background = '#d4edda';
+            }
+            document.getElementById('domClassOutput').innerHTML = texto;
+            setTimeout(() => {
+                for (let i = 0; i < elementos.length; i++) {
+                    elementos[i].style.background = 'transparent';
+                }
+            }, 2000);
+        }
+
+        function querySelector() {
+            const primerBoton = document.querySelector('button');
+            const todosLosBotones = document.querySelectorAll('button');
+            const resultado = `
+                🎯 Primer botón encontrado: "${primerBoton.textContent}"<br>
+                🔢 Total de botones en la página: ${todosLosBotones.length}
+            `;
+            document.getElementById('domQueryOutput').innerHTML = resultado;
+        }
+
+        function modificarElemento() {
+            const elemento = document.getElementById('elementoModificar');
+            elemento.innerHTML = '🎉 ¡Contenido modificado con JavaScript!';
+            elemento.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            elemento.style.color = 'white';
+            elemento.style.fontWeight = 'bold';
+            elemento.style.transform = 'scale(1.05)';
+            elemento.style.transition = 'all 0.3s';
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Página cargada correctamente');
+            console.log('📚 Todos los ejemplos de JavaScript están listos');
+        });
+    </script>
+</body>
+</html>
